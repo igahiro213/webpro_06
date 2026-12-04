@@ -5,6 +5,7 @@ app.set('view engine', 'ejs');
 app.use("/public", express.static(__dirname + "/public"));
 app.use(express.urlencoded({ extended: true }));
 
+
 let station = [
   { id:1, code:"JE01", name:"東京駅"},
   { id:2, code:"JE07", name:"舞浜駅"},
@@ -33,6 +34,82 @@ let station3 = [
   { id:6, code:"JE17", name:"千葉みなと駅", change:"千葉都市モノレール", passengers:16602, distance:39.0 },
   { id:7, code:"JE18", name:"蘇我駅", change:"内房線，外房線", passengers:31328, distance:43.0 },
 ];
+
+let members = [
+  { id:1, name:"CHAEWON",realname:"キム・チェウォン", birthday:"2000-08-01", nationality:"韓国", height: 164 },
+  { id:2, name:"SAKURA", realname:"宮脇咲良", birthday:"1998-03-19", nationality:"日本", height: 163 },
+  { id:3, name:"YUNJIN",realname:"ホ・ユンジン", birthday:"2001-10-08", nationality:"アメリカ", height: 172 },
+  { id:4, name:"KAZUHA",realname:"中村一葉",birthday:"2003-08-09", nationality:"日本", height: 174 },
+  { id:5, name:"EUNCHAE",realname:"ホン・ウンチェ", birthday:"2006-11-10", nationality:"韓国", height: 170 },
+]
+
+let players = [
+  { id:1, name:"柳田悠岐", number:9, position:"外野手", hand:"右投左打", birthday:"1988-10-09", stat:"打率 .302" },
+  { id:2, name:"正木智也", number:31, position:"外野手", hand:"右投右打", birthday:"1999-11-05", stat:"打率 .274" },
+  { id:3, name:"周東佑京", number:23, position:"外野手", hand:"右投左打", birthday:"1996-02-10", stat:"打率 .275" },
+  { id:4, name:"近藤健介", number:3, position:"外野手", hand:"右投左打", birthday:"1993-08-09", stat:"打率 .309" },
+  { id:5, name:"栗原陵矢", number:24, position:"内野手", hand:"右投左打", birthday:"1996-07-04", stat:"打率 .271" },
+  { id:6, name:"山本祐大", number:39, position:"捕手", hand:"右投右打", birthday:"1998-09-11", stat:"打率 .267" },
+  { id:7, name:"山川穂高", number:5, position:"内野手", hand:"右投右打", birthday:"1991-11-23", stat:"打率 .178" },
+  { id:8, name:"牧原大成", number:8, position:"内野手", hand:"右投左打", birthday:"1992-10-15", stat:"打率 .300" },
+  { id:9, name:"庄子雄大", number:25, position:"内野手", hand:"右投左打", birthday:"2002-10-02", stat:"打率 .244" },
+  { id:10 name:"モイネロ", number:35, position:"投手", hand:"左投左打",birthday:"1995-12-08",stat:"防御率 .0.76" },
+]
+  
+
+app.get("/members", (req, res) => {
+  res.render('le_sserafim', { data: members });
+});
+
+app.get("/members/create", (req, res) => {
+  res.redirect('/public/le_sserafim_new.html');
+});
+
+app.get("/members/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = members[number];
+  res.render('le_sserafim_detail', { id: number, data: detail });
+});
+
+app.post("/members", (req, res) => {
+  const id = members.length + 1;
+  members.push({
+    id: id,
+    name: req.body.name,
+    realname: req.body.realname,
+    birthday: req.body.birthday,
+    nationality: req.body.nationality,
+    height: Number(req.body.height)
+  });
+  res.redirect('/members');
+});
+
+app.get("/members/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = members[number];
+  res.render('le_sserafim_edit', { id: number, data: detail });
+});
+
+app.post("/members/update/:number", (req, res) => {
+  const m = members[req.params.number];
+  m.name = req.body.name;
+  m.realname = req.body.realname;
+  m.birthday = req.body.birthday;
+  m.nationality = req.body.nationality;
+  m.height = Number(req.body.height);
+  res.redirect('/members');
+});
+
+app.get("/members/delete/:number", (req, res) => {
+  members.splice(req.params.number, 1);
+  res.redirect('/members');
+});
+
+app.get("/members/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = members[number];
+  res.render('le_sserafim_detail', { data: detail });
+});
 
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
