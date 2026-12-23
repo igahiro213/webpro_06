@@ -1,3 +1,5 @@
+"use strict";
+
 const express = require("express");
 const app = express();
 
@@ -53,7 +55,7 @@ let players = [
   { id:7, name:"山川穂高", number:5, position:"内野手", hand:"右投右打", birthday:"1991-11-23", stat:"打率 .178" },
   { id:8, name:"牧原大成", number:8, position:"内野手", hand:"右投左打", birthday:"1992-10-15", stat:"打率 .300" },
   { id:9, name:"庄子雄大", number:25, position:"内野手", hand:"右投左打", birthday:"2002-10-02", stat:"打率 .244" },
-  { id:10, name:"モイネロ", number:35, position:"投手", hand:"左投左打",birthday:"1995-12-08",stat:"防御率 .0.76" },
+  { id:10, name:"モイネロ", number:35, position:"投手", hand:"左投左打",birthday:"1995-12-08",stat:"防御率 0.76" },
 ]
 
 let artists = [
