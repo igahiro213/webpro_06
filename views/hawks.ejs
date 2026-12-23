@@ -1,0 +1,22 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>ソフトバンク選手一覧</title>
+</head>
+<body>
+  <h2>福岡ソフトバンクホークス 選手一覧</h2>
+  <table>
+    <tr><th>ID</th><th>名前</th><th>背番号</th><th>ポジション</th></tr>
+    <% let index = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><%= row.id %></td>
+      <td><a href="/hawks/<%= index %>"><%= row.name %></a></td>
+      <td><%= row.number %></td>
+      <td><%= row.position %></td></tr>
+      <% index += 1 %>
+    <% } %>
+  </table>
+  <a href="/hawks/create">追加</a>
+</body>
+</html>

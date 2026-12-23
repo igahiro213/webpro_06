@@ -1,0 +1,21 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>2026年のトップアーティスト</title>
+</head>
+<body>
+  <h2>2026年によく聴いたアーティスト</h2>
+  <table>
+    <tr><th>順位</th><th>アーティスト名</th><th>再生時間</th></tr>
+    <% let index = 0 %>
+    <% for( let row of data ) { %>
+      <tr><td><%= row.rank %></td>
+      <td><a href="/artists/<%= index %>"><%= row.name %></a></td>
+      <td><%= row.playtime %> 分</td></tr>
+      <% index += 1 %>
+    <% } %>
+  </table>
+  <a href="/artists/create">追加</a>
+</body>
+</html>

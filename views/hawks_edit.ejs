@@ -1,0 +1,23 @@
+<!Doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title><%= data.name %>の編集</title>
+</head>
+<body>
+  <h2><%= data.name %>の編集</h2>
+  <form action="/hawks/update/<%= id %>" method="POST">
+    <table>
+      <tr><th>項目</th><th>データ</th></tr>
+      <tr><td>名前</td><td><input type="text" name="name" value="<%= data.name %>"></td></tr>
+      <tr><td>背番号</td><td><input type="text" name="number" value="<%= data.number %>"></td></tr>
+      <tr><td>ポジション</td><td><input type="text" name="position" value="<%= data.position %>"></td></tr>
+      <tr><td>投打</td><td><input type="text" name="hand" value="<%= data.hand %>"></td></tr>
+      <tr><td>生年月日</td><td><input type="text" name="birthday" value="<%= data.birthday %>"></td></tr>
+      <tr><td>今季成績</td><td><input type="text" name="stat" value="<%= data.stat %>"></td></tr>
+    </table>
+    <input type="submit" value="登録">
+  </form>
+  <a href="/hawks">選手一覧に戻る</a>
+</body>
+</html>

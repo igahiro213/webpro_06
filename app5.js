@@ -53,9 +53,22 @@ let players = [
   { id:7, name:"山川穂高", number:5, position:"内野手", hand:"右投右打", birthday:"1991-11-23", stat:"打率 .178" },
   { id:8, name:"牧原大成", number:8, position:"内野手", hand:"右投左打", birthday:"1992-10-15", stat:"打率 .300" },
   { id:9, name:"庄子雄大", number:25, position:"内野手", hand:"右投左打", birthday:"2002-10-02", stat:"打率 .244" },
-  { id:10 name:"モイネロ", number:35, position:"投手", hand:"左投左打",birthday:"1995-12-08",stat:"防御率 .0.76" },
+  { id:10, name:"モイネロ", number:35, position:"投手", hand:"左投左打",birthday:"1995-12-08",stat:"防御率 .0.76" },
 ]
-  
+
+let artists = [
+  { id:1, rank:1, name:"LE SSERAFIM", genre:"K-POP",playtime:8213,song:"Perfect Night" },
+  { id:2, rank:2, name:"Hearts2Hearts", genre:"K-POP", playtime:4712, song:"STYLE" },
+  { id:3, rank:3, name:"King Gnu", genre:"J-ROCK", playtime:2791, song:"AIZO" },
+  { id:4, rank:4, name:"星野源", genre:"J-POP", playtime:1766, song:"Week End" },
+  { id:5, rank:5, name:"back number", genre:"J-POP", playtime:1670, song:"チェックのワンピース" },
+  { id:6, rank:6, name:"藤井 風", genre:"J-POP", playtime:1110, song:"damn" },
+  { id:7, rank:7, name:"NewJeans", genre:"K-POP", playtime:1063, song:"New Jeans" },
+  { id:8, rank:8, name:"ILLIT", genre:"K-POP", playtime:844, song:"It's me" },
+  { id:9, rank:9, name:"RADWIMPS", genre:"J-ROCK", playtime:623, song:"そっけない"},
+  { id:10,rank:10,name:"=LOVE", genre:"J-POP", playtime:605, song:"とくベチュ,して"},
+
+]
 
 app.get("/members", (req, res) => {
   res.render('le_sserafim', { data: members });
@@ -91,13 +104,13 @@ app.get("/members/edit/:number", (req, res) => {
 });
 
 app.post("/members/update/:number", (req, res) => {
-  const m = members[req.params.number];
-  m.name = req.body.name;
-  m.realname = req.body.realname;
-  m.birthday = req.body.birthday;
-  m.nationality = req.body.nationality;
-  m.height = Number(req.body.height);
-  res.redirect('/members');
+  members[req.params.number].name = req.body.name;
+  members[req.params.number].realname = req.body.realname;
+  members[req.params.number].birthday = req.body.birthday;
+  members[req.params.number].nationality = req.body.nationality;
+  members[req.params.number].height = req.body.height;
+  console.log( members );
+  res.redirect('/members' );
 });
 
 app.get("/members/delete/:number", (req, res) => {
@@ -111,6 +124,107 @@ app.get("/members/:number", (req, res) => {
   res.render('le_sserafim_detail', { data: detail });
 });
 
+app.get("/hawks", (req, res) => {
+  res.render('hawks', { data: players });
+  });
+
+app.get("/hawks/create", (req, res) => {
+  res.redirect('/public/hawks_new.html');
+});
+
+app.get("/hawks/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = players[number];
+  res.render('hawks_detail', { id: number, data: detail });
+});
+
+app.post("/hawks", (req, res) => {
+  const id = players.length + 1;
+  players.push({
+    id: id,
+    name: req.body.name,
+    number: Number(req.body.number),
+    position: req.body.position,
+    hand: req.body.hand,
+    birthday: req.body.birthday,
+    stat: req.body.stat
+  });
+  res.redirect('/hawks');
+});
+
+app.get("/hawks/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = players[number];
+  res.render('hawks_edit', { id: number, data: detail });
+});
+
+app.post("/hawks/update/:number", (req, res) => {
+  players[req.params.number].name = req.body.name;
+  players[req.params.number].number = req.body.number;
+  players[req.params.number].position = req.body.position;
+  players[req.params.number].hand = req.body.hand;
+  players[req.params.number].birthday = req.body.birthday;
+  players[req.params.number].stat = req.body.stat;
+  console.log( players );
+  res.redirect('/hawks' );
+});
+
+app.get("/hawks/delete/:number", (req, res) => {
+  players.splice(req.params.number, 1);
+  res.redirect('/hawks');
+});
+
+app.get("/hawks/delete/:number", (req, res) => {
+  players.splice(req.params.number, 1);
+  res.redirect('/hawks');
+});
+
+app.get("/artists", (req, res) => {
+  res.render('artists', { data: artists });
+});
+
+app.get("/artists/create", (req, res) => {
+  res.redirect('/public/artists_new.html');
+});
+
+app.get("/artists/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = artists[ number ];
+  res.render('artists_detail', { id: number, data: detail });
+});
+
+app.get("/artists/delete/:number", (req, res) => {
+  artists.splice( req.params.number, 1 );
+  res.redirect('/artists');
+});
+
+app.post("/artists", (req, res) => {
+  const id = artists.length + 1;
+  const rank = req.body.rank;
+  const name = req.body.name;
+  const genre = req.body.genre;
+  const playtime = req.body.playtime;
+  const song = req.body.song;
+  artists.push( { id: id, rank: rank, name: name, genre: genre, playtime: playtime, song: song } );
+  console.log( artists );
+  res.redirect('/artists');
+});
+
+app.get("/artists/edit/:number", (req, res) => {
+  const number = req.params.number;
+  const detail = artists[ number ];
+  res.render('artists_edit', { id: number, data: detail });
+});
+
+app.post("/artists/update/:number", (req, res) => {
+  artists[req.params.number].rank = req.body.rank;
+  artists[req.params.number].name = req.body.name;
+  artists[req.params.number].genre = req.body.genre;
+  artists[req.params.number].playtime = req.body.playtime;
+  artists[req.params.number].song = req.body.song;
+  console.log( artists );
+  res.redirect('/artists');
+});
 app.get("/keiyo", (req, res) => {
   // 本来ならここにDBとのやり取りが入る
   res.render('db1', { data: station });

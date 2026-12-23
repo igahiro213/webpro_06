@@ -1,17 +1,22 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <title>新規登録</title>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
 </head>
 <body>
-  <form action="/members" method="POST">
-    名前: <input type="text" name="name" required><br>
-    本名: <input type="text" name="realname" required><br>
-    誕生日: <input type="text" name="birthday" required><br>
-    国籍: <input type="text" name="nationality" required><br>
-    身長: <input type="text" name="height" required><br>
-    <input type="submit" value="登録">
-  </form>
+    <form action="/members" method="POST">
+        <input type="text" name="name" required>
+        <label for="name">名前:</label><br>
+        <input type="text" name="realname" required>
+        <label for="realname">本名:</label><br>
+        <input type="text" name="birthday" required>
+        <label for="birthday">誕生日:</label><br>
+        <input type="text" name="nationality" required>
+        <label for="nationality">国籍:</label><br>
+        <input type="text" name="height" required>
+        <label for="height">身長:</label><br>
+        <input type="submit" value="登録">
+    </form>
 </body>
 </html>

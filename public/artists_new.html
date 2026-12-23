@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>新規登録</title>
+</head>
+<body>
+    <form action="/artists" method="POST">
+        <input type="text" name="rank" required>
+        <label for="rank">順位:</label><br>
+        <input type="text" name="name" required>
+        <label for="name">アーティスト名:</label><br>
+        <input type="text" name="genre" required>
+        <label for="genre">ジャンル:</label><br>
+        <input type="text" name="playtime" required>
+        <label for="playtime">再生時間（分）:</label><br>
+        <input type="text" name="song" required>
+        <label for="song">よく聞いた曲:</label><br>
+        <input type="submit" value="登録">
+    </form>
+</body>
+</html>
