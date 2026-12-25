@@ -88,14 +88,13 @@ app.get("/members/:number", (req, res) => {
 
 app.post("/members", (req, res) => {
   const id = members.length + 1;
-  members.push({
-    id: id,
-    name: req.body.name,
-    realname: req.body.realname,
-    birthday: req.body.birthday,
-    nationality: req.body.nationality,
-    height: Number(req.body.height)
-  });
+  const name = req.body.name;
+  const realname = req.body.realname;
+  const birthday = req.body.birthday;
+  const nationality = req.body.nationality;
+  const height = Number(req.body.height);
+  members.push({id: id,name: name,realname: realname,birthday: birthday,nationality: nationality,height: height });
+  console.log(members);
   res.redirect('/members');
 });
 
@@ -142,15 +141,14 @@ app.get("/hawks/:number", (req, res) => {
 
 app.post("/hawks", (req, res) => {
   const id = players.length + 1;
-  players.push({
-    id: id,
-    name: req.body.name,
-    number: Number(req.body.number),
-    position: req.body.position,
-    hand: req.body.hand,
-    birthday: req.body.birthday,
-    stat: req.body.stat
-  });
+  const name = req.body.name;
+  const number = Number(req.body.number);
+  const position = req.body.position;
+  const hand = req.body.hand;
+  const birthday = req.body.birthday;
+  const stat = req.body.stat;
+  players.push({id: id,name: name,number: number,position: position, hand: hand, birthday: birthday, stat: stat});
+  console.log(players);
   res.redirect('/hawks');
 });
 
