@@ -73,17 +73,17 @@ let artists = [
 ]
 
 app.get("/members", (req, res) => {
-  res.render('le_sserafim', { data: members });
+  res.render('members', { data: members });
 });
 
 app.get("/members/create", (req, res) => {
-  res.redirect('/public/le_sserafim_new.html');
+  res.redirect('/public/members_new.html');
 });
 
 app.get("/members/:number", (req, res) => {
   const number = req.params.number;
   const detail = members[number];
-  res.render('le_sserafim_detail', { id: number, data: detail });
+  res.render('members_detail', { id: number, data: detail });
 });
 
 app.post("/members", (req, res) => {
@@ -101,7 +101,7 @@ app.post("/members", (req, res) => {
 app.get("/members/edit/:number", (req, res) => {
   const number = req.params.number;
   const detail = members[number];
-  res.render('le_sserafim_edit', { id: number, data: detail });
+  res.render('members_edit', { id: number, data: detail });
 });
 
 app.post("/members/update/:number", (req, res) => {
@@ -109,7 +109,7 @@ app.post("/members/update/:number", (req, res) => {
   members[req.params.number].realname = req.body.realname;
   members[req.params.number].birthday = req.body.birthday;
   members[req.params.number].nationality = req.body.nationality;
-  members[req.params.number].height = req.body.height;
+  members[req.params.number].height = Number(req.body.height);
   console.log( members );
   res.redirect('/members' );
 });
@@ -122,7 +122,7 @@ app.get("/members/delete/:number", (req, res) => {
 app.get("/members/:number", (req, res) => {
   const number = req.params.number;
   const detail = members[number];
-  res.render('le_sserafim_detail', { data: detail });
+  res.render('members_detail', { data: detail });
 });
 
 app.get("/hawks", (req, res) => {
@@ -160,7 +160,7 @@ app.get("/hawks/edit/:number", (req, res) => {
 
 app.post("/hawks/update/:number", (req, res) => {
   players[req.params.number].name = req.body.name;
-  players[req.params.number].number = req.body.number;
+  players[req.params.number].number = Number(req.body.number);
   players[req.params.number].position = req.body.position;
   players[req.params.number].hand = req.body.hand;
   players[req.params.number].birthday = req.body.birthday;
@@ -200,10 +200,10 @@ app.get("/artists/delete/:number", (req, res) => {
 
 app.post("/artists", (req, res) => {
   const id = artists.length + 1;
-  const rank = req.body.rank;
+  const rank = Number(req.body.rank);
   const name = req.body.name;
   const genre = req.body.genre;
-  const playtime = req.body.playtime;
+  const playtime = Number(req.body.playtime);
   const song = req.body.song;
   artists.push( { id: id, rank: rank, name: name, genre: genre, playtime: playtime, song: song } );
   console.log( artists );
@@ -217,10 +217,10 @@ app.get("/artists/edit/:number", (req, res) => {
 });
 
 app.post("/artists/update/:number", (req, res) => {
-  artists[req.params.number].rank = req.body.rank;
+  artists[req.params.number].rank = Number(req.body.rank);
   artists[req.params.number].name = req.body.name;
   artists[req.params.number].genre = req.body.genre;
-  artists[req.params.number].playtime = req.body.playtime;
+  artists[req.params.number].playtime = Number(req.body.playtime);
   artists[req.params.number].song = req.body.song;
   console.log( artists );
   res.redirect('/artists');
