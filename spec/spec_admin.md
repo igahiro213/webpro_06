@@ -130,7 +130,10 @@ flowchart LR
 
 一般的な REST では、変更は `PUT`、削除は `DELETE` を使う。本システムはリンクとHTMLフォームで画面を作っており、フォームが送れるのは GET と POST だけのため、変更に POST、削除に GET を使っている。この方式を採用した意図：[要確認]
 
-## 関連資料
+## 関連情報
 
-- [利用者向け仕様書](spec_user.md)
-- 開発者向け仕様書（3システム分）：[未作成]
+- [利用者向け仕様書（2026年アーティストランキング）](spec_user.md)
+- [開発者向け仕様書（LE SSERAFIMメンバー紹介システム）](spec_dev_members.md)
+- [開発者向け仕様書（福岡ソフトバンクホークス選手名鑑システム）](spec_dev_hawks.md)
+- [開発者向け仕様書（2026年に聴いたアーティストランキングシステム）](spec_dev_artists.md)
+- [ソースコード（GitHub）](https://github.com/igahiro213/webpro_06)

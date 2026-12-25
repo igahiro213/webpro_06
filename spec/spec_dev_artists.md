@@ -77,7 +77,7 @@ HTMLのリンクとフォームで送れるのは GET と POST だけなので�
 `artists[number]` を `data`，番号を `id` として `artists_detail.ejs` に渡し，全項目を表示する．テンプレートの `id` は配列の添字，`data.id` は登録番号である．
 
 ### 6.3 追加
-追加画面の `rank`，`name`，`genre`，`playtime`，`song` を受け取り，配列の末尾に追加する．`id` は「配列の件数+1」とする．数値への変換は行わない（文字列のまま保存）する．追加画面の全項目には `required` を指定している．
+追加画面の `rank`，`name`，`genre`，`playtime`，`song` を受け取り，配列の末尾に追加する．`id` は「配列の件数+1」とする．数値への変換は行わず，文字列のまま保存する．追加後の配列は `console.log()` でサーバの端末に出力する．追加画面の全項目には `required` を指定している．
 
 ### 6.4 変更
 `artists[number]` の `rank`，`name`，`genre`，`playtime`，`song` を，送られた値で上書きする．`id` は変更しない．
@@ -104,3 +104,11 @@ HTMLのリンクとフォームで送れるのは GET と POST だけなので�
 
 - `rank` と `playtime` は，初期データでは数値だが，追加・変更したデータでは文字列になる．
 - 順位は自動で計算せず，重複確認と並べ替えもしない．`playtime` の降順に並べて順位を自動で決める改良が考えられる．
+
+## 関連情報
+
+- [利用者向け仕様書（2026年アーティストランキング）](spec_user.md)
+- [管理者向け仕様書（3システム共通）](spec_admin.md)
+- [開発者向け仕様書（LE SSERAFIMメンバー紹介システム）](spec_dev_members.md)
+- [開発者向け仕様書（福岡ソフトバンクホークス選手名鑑システム）](spec_dev_hawks.md)
+- [ソースコード（GitHub）](https://github.com/igahiro213/webpro_06)

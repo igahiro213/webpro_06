@@ -77,7 +77,7 @@ HTMLのリンクとフォームで送れるのは GET と POST だけなので�
 `members[number]` を `data`，番号を `id` として `le_sserafim_detail.ejs` に渡し，全項目を表示する．テンプレートの `id` は配列の添字，`data.id` は登録番号である．
 
 ### 6.3 追加
-追加画面の `name`，`realname`，`birthday`，`nationality`，`height` を受け取り，配列の末尾に追加する．`id` は「配列の件数+1」とする．`height` を `Number()` で数値に変換する．追加画面の全項目には `required` を指定している．
+追加画面の `name`，`realname`，`birthday`，`nationality`，`height` を `req.body` から受け取り，それぞれ同じ名前の定数に代入する．このとき `height` は `Number()` で数値に変換する．`id` は「配列の件数+1」とする．これらをまとめたオブジェクトを `members.push()` で配列の末尾に追加し，`console.log()` で追加後の配列をサーバの端末に出力してから，一覧へリダイレクトする．追加画面の全項目には `required` を指定している．
 
 ### 6.4 変更
 `members[number]` の `name`，`realname`，`birthday`，`nationality`，`height` を，送られた値で上書きする．`id` は変更しない．
@@ -103,3 +103,11 @@ HTMLのリンクとフォームで送れるのは GET と POST だけなので�
 その他の注意点：
 
 - `height` は追加時は数値になるが，変更後は文字列になる．
+
+## 関連情報
+
+- [利用者向け仕様書（2026年アーティストランキング）](spec_user.md)
+- [管理者向け仕様書（3システム共通）](spec_admin.md)
+- [開発者向け仕様書（福岡ソフトバンクホークス選手名鑑システム）](spec_dev_hawks.md)
+- [開発者向け仕様書（2026年に聴いたアーティストランキングシステム）](spec_dev_artists.md)
+- [ソースコード（GitHub）](https://github.com/igahiro213/webpro_06)
